@@ -38,15 +38,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Gradle 8.7 and Build APK
+      - name: Accept SDK Licenses and Build APK
         run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
           wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle-8.7-bin.zip -d /opt/gradle
           export PATH="/opt/gradle/gradle-8.7/bin:$PATH"
-          gradle assembleDebug --no-daemon --stacktrace
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
